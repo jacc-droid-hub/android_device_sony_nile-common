@@ -1,0 +1,13 @@
+# Sony modem switcher for modems that load *_tar.mbn configs (nile: pioneer/discovery/voyager).
+# CustomizationSelector picks the config and stores it in TA; this applies it to the modem
+# partitions before the modem starts. Stock runs it at post-fs, but without a cache partition
+# /cache is /data/cache, so run it once /data is up (still before the modem boots).
+
+service sony_modem_switcher /system/bin/sony-modem-switcher
+    user root
+    group root system oem_2993 cache
+    disabled
+    oneshot
+
+on post-fs-data
+    exec_start sony_modem_switcher

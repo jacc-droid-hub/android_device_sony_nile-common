@@ -1,0 +1,10 @@
+# CustomizationSelector (android.uid.phone) from hardware/sony/XperiaParts
+hal_client_domain(radio, hal_miscta)
+
+# /cache/modem/* written by the modem switcher
+allow radio cache_file:dir rw_dir_perms;
+allow radio cache_file:file create_file_perms;
+allow radio cache_file:lnk_file read;
+
+# persist.sys.sim_config_ids
+set_prop(radio, semc_sim_prop)

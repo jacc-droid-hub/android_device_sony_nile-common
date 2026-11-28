@@ -282,7 +282,10 @@ PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_telephony.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_telephony.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml
 
-# Modem switcher
+# XperiaParts (hardware/sony/XperiaParts); each device declares its nodes in vendor.prop
+$(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)
+
+# Modem switcher (MCFG modems; nile devices use modem/modem.mk instead)
 ifneq ($(filter %_kirin %_mermaid,$(TARGET_PRODUCT)),)
 PRODUCT_PACKAGES += \
     ModemConfig

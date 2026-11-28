@@ -57,3 +57,4 @@
 # Shell scripts
 /(vendor|system/vendor)/bin/init\.qcom\.cei\.sh         u:object_r:init-qcom-cei-sh_exec:s0
 /(vendor|system/vendor)/bin/init\.qcom\.devstart\.sh    u:object_r:init-qcom-devstart-sh_exec:s0
+/system/bin/sony-modem-switcher                     u:object_r:modem_switcher_exec:s0

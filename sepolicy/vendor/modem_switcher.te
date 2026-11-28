@@ -1,0 +1,26 @@
+# Stock /system/bin/sony-modem-switcher (*_tar.mbn modems, see modem/)
+type modem_switcher, domain, coredomain;
+type modem_switcher_exec, system_file_type, exec_type, file_type;
+
+init_daemon_domain(modem_switcher)
+
+hal_client_domain(modem_switcher, hal_allocator)
+hal_client_domain(modem_switcher, hal_miscta)
+hwbinder_use(modem_switcher)
+get_prop(modem_switcher, hwservicemanager_prop)
+allow modem_switcher hidl_memory_hwservice:hwservice_manager find;
+
+allow modem_switcher self:capability chown;
+
+# Write the selected config to fsg/modemst1/modemst2
+allow modem_switcher block_device:dir r_dir_perms;
+allow modem_switcher modem_efs_partition_device:blk_file rw_file_perms;
+
+# /system/etc/customization/modem
+r_dir_file(modem_switcher, system_file)
+
+# /cache/modem/modem_switcher_{report,status} (/cache is /data/cache here)
+allow modem_switcher cache_file:dir create_dir_perms;
+allow modem_switcher cache_file:file create_file_perms;
+allow modem_switcher cache_file:lnk_file read;
+allow modem_switcher rootfs:lnk_file read;

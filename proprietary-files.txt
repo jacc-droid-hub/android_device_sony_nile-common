@@ -424,13 +424,23 @@ vendor/lib64/libvpplibrary.so
 -vendor/lib/libgpustats.so
 -vendor/lib64/libgpustats.so
 
-# Modem switcher
+# Modem switcher (MCFG, ganges: kirin/mermaid)
 bin/sony-modem-switcher:vendor/bin/sony-modem-switcher
 etc/init/init.sony-modem-switcher.rc:vendor/etc/init/init.sony-modem-switcher.rc
 lib64/libMiscTaWrapper.so:vendor/lib64/libMiscTaWrapper.so
 vendor/bin/hw/vendor.somc.hardware.modemswitcher@1.0-service
 vendor/etc/init/vendor.somc.hardware.modemswitcher@1.0-service.rc
 vendor/lib64/vendor.somc.hardware.modemswitcher@1.0.so
+
+# Modem switcher (*_tar.mbn, nile: pioneer/discovery/voyager) - from H3123 50.2.A.3.77
+# The nile modem loads Sony *_tar.mbn configs from /system/etc/customization/modem like yoshino,
+# so these devices use the stock system switcher with CustomizationSelector (hardware/sony/XperiaParts).
+bin/sony-modem-switcher
+etc/public.libraries-sony.txt
+lib/libMiscTAApi.sony.so
+lib/libMiscTaWrapper.so
+lib64/libMiscTAApi.sony.so
+lib64/libMiscTaWrapper.so
 
 # NFC
 vendor/firmware/libpn553_fw.so:vendor/lib/libpn553_fw.so
