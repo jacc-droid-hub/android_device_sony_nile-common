@@ -50,7 +50,14 @@ BOARD_RAMDISK_OFFSET := 0x02000000
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/sony/sdm660
 TARGET_KERNEL_CLANG_COMPILE := true
+# Use the newer kernel clang only when the newer-clang setup is in place: the clang-r416183b1
+# prebuilt (clang-update-17.1.xml) and the vendor kernel patch (allow-newer-kernel-clang.patch).
+# A plain 17.1 / RR-Q tree falls back to the default toolchain and still builds.
+ifneq ($(wildcard prebuilts/clang/host/linux-x86/clang-r416183b1/bin/clang),)
+ifneq ($(shell grep -ls "androidkernel-as is available" vendor/lineage/config/BoardConfigKernel.mk vendor/rr/config/BoardConfigKernel.mk),)
 TARGET_KERNEL_CLANG_VERSION := r416183b1
+endif
+endif
 
 # Platform
 PRODUCT_PLATFORM_SOD := true
