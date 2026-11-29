@@ -28,7 +28,12 @@ allow modem_switcher rootfs:lnk_file read;
 # Looks for /oem/modem-config first (not mounted here)
 allow modem_switcher oemfs:dir search;
 
-# persist.somc.modemswitcher.last_sw_id: platform policy doesn't let a system domain set vendor
-# props, so it can only read it; it just records which config was applied last
+# The Pie switcher reports its result only in sony.modemswitcher.status ("<status>,<modem>", no
+# /cache/modem files); CustomizationSelector reads it. That prop is labelled system_prop, since
+# platform policy doesn't let a system domain set vendor props.
+set_prop(modem_switcher, system_prop)
+
+# persist.somc.modemswitcher.last_sw_id is a vendor prop, so it can only read it; it just records
+# which config was applied last
 get_prop(modem_switcher, sony_modemswitcher_prop)
-dontaudit modem_switcher property_socket:sock_file write;
+dontaudit modem_switcher sony_modemswitcher_prop:property_service set;
