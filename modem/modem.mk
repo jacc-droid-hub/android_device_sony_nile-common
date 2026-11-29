@@ -3,8 +3,8 @@
 #                    $(call inherit-product, device/sony/nile-common/modem/modem.mk)
 # The device's vendor repo provides etc/customization/modem/*.mbn.
 
-PRODUCT_PACKAGES += \
-    CustomizationSelector
+# CustomizationSelector and its carrier -> modem config mapping, shared with yoshino
+$(call inherit-product, hardware/sony/XperiaParts/CustomizationSelector/customizationselector.mk)
 
 PRODUCT_COPY_FILES += \
     device/sony/nile-common/modem/init.sony-modem-switcher-tar.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.sony-modem-switcher-tar.rc

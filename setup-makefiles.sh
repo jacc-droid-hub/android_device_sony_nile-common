@@ -41,6 +41,11 @@ write_headers "discovery pioneer voyager kirin mermaid"
 # The standard common blobs
 write_makefiles "${MY_DIR}/proprietary-files.txt" true
 
+# MCFG modem switcher: ganges only (nile devices use *_tar.mbn + CustomizationSelector)
+printf '\nifneq ($(filter %%_kirin %%_mermaid,$(TARGET_PRODUCT)),)\n' >> "$PRODUCTMK"
+write_makefiles "${MY_DIR}/proprietary-files-mcfg.txt" true
+printf 'endif\n' >> "$PRODUCTMK"
+
 # Finish
 write_footers
 
