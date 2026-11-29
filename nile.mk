@@ -371,6 +371,10 @@ PRODUCT_PACKAGES += \
     SimDetect
 
 # Soong namespaces
+# No-op libidd for blobs that link Sony's IDD client (see libidd/idd.c)
+PRODUCT_PACKAGES += \
+    libidd
+
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 

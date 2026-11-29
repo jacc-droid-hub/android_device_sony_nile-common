@@ -1,0 +1,4 @@
+# Harmless probes that only add log noise
+dontaudit { bootanim platform_app } sysfs_kgsl:dir search;
+dontaudit qtidataservices_app vendor_default_prop:file read;
+dontaudit ueventd self:capability sys_nice;

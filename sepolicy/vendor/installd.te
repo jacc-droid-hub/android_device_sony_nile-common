@@ -1,0 +1,2 @@
+# Disk quota lookups walk every mounted filesystem, including the DSP image
+allow installd adsprpcd_file:filesystem quotaget;

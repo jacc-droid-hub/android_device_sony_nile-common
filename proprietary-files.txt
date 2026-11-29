@@ -437,21 +437,21 @@ lib64/libMiscTaWrapper.so
 # NFC
 vendor/firmware/libpn553_fw.so:vendor/lib/libpn553_fw.so
 
-# Idd
-lib/vendor.semc.system.idd@1.0.so
-lib64/vendor.semc.system.idd@1.0.so
-vendor/bin/hw/vendor.semc.system.idd@1.0-service
-vendor/etc/idd.fstab
-vendor/etc/init/init.sony.idd.rc
-vendor/etc/init/vendor.semc.system.idd@1.0-service.rc
-vendor/etc/security/idd_config.pem
-vendor/etc/security/idd_report.pem
-vendor/lib/libidd.so
+# Idd (Sony usage/crash data collector): HAL, rc, fstab and certs dropped; libidd replaced by a no-op stub (libidd/)
+#lib/vendor.semc.system.idd@1.0.so
+#lib64/vendor.semc.system.idd@1.0.so
+#vendor/bin/hw/vendor.semc.system.idd@1.0-service
+#vendor/etc/idd.fstab
+#vendor/etc/init/init.sony.idd.rc
+#vendor/etc/init/vendor.semc.system.idd@1.0-service.rc
+#vendor/etc/security/idd_config.pem
+#vendor/etc/security/idd_report.pem
+#vendor/lib/libidd.so
 vendor/lib/libprotobuf-c-idd.so
-vendor/lib/vendor.semc.system.idd@1.0.so
-vendor/lib64/libidd.so
+#vendor/lib/vendor.semc.system.idd@1.0.so
+#vendor/lib64/libidd.so
 vendor/lib64/libprotobuf-c-idd.so
-vendor/lib64/vendor.semc.system.idd@1.0.so
+#vendor/lib64/vendor.semc.system.idd@1.0.so
 
 # Perf
 vendor/bin/hw/vendor.qti.hardware.perf@2.0-service

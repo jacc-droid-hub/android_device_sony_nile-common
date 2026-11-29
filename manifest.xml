@@ -789,16 +789,6 @@
         </interface>
     </hal>
     <hal format="hidl">
-        <name>vendor.semc.system.idd</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>IIdd</name>
-            <instance>default</instance>
-            <instance>logreader</instance>
-        </interface>
-    </hal>
-    <hal format="hidl">
         <name>vendor.somc.hardware.graphics</name>
         <transport>hwbinder</transport>
         <version>1.0</version>

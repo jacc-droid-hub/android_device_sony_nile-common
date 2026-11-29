@@ -24,3 +24,11 @@ allow modem_switcher cache_file:dir create_dir_perms;
 allow modem_switcher cache_file:file create_file_perms;
 allow modem_switcher cache_file:lnk_file read;
 allow modem_switcher rootfs:lnk_file read;
+
+# Looks for /oem/modem-config first (not mounted here)
+allow modem_switcher oemfs:dir search;
+
+# persist.somc.modemswitcher.last_sw_id: platform policy doesn't let a system domain set vendor
+# props, so it can only read it; it just records which config was applied last
+get_prop(modem_switcher, sony_modemswitcher_prop)
+dontaudit modem_switcher property_socket:sock_file write;
