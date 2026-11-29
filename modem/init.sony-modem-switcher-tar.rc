@@ -10,4 +10,11 @@ service sony_modem_switcher /system/bin/sony-modem-switcher
     oneshot
 
 on post-fs-data
-    exec_start sony_modem_switcher
+    # The switcher reads TA through the MiscTA HIDL service, which only starts with class
+    # trimarea (it declares no interface, so hwservicemanager can't start it on demand). Start
+    # it and its dependencies first, as yoshino does. Don't exec_start: init would wait on the
+    # switcher, and if the HAL never shows up the boot hangs at the logo.
+    class_start trimarea
+    start hwservicemanager
+    start hidl_memory
+    start sony_modem_switcher
