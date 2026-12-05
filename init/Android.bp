@@ -17,7 +17,10 @@
 cc_library_static {
     name: "libinit.sony_nile",
     recovery_available: true,
-    srcs: ["init_sdm660.cpp"],
+    srcs: [
+        "init_sdm660.cpp",
+        "sony_variant.cpp",
+    ],
     include_dirs: [
         "system/core/base/include",
         "system/core/init"

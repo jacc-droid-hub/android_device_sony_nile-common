@@ -37,9 +37,8 @@
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
 
+#include "sony_variant.h"
 #include "vendor_init.h"
-
-constexpr auto LTALABEL_PATH = "/lta-label/pages/menu.htm";
 
 // copied from build/tools/releasetools/ota_from_target_files.py
 // but with "." at the end and empty entry
@@ -69,24 +68,21 @@ void vendor_load_properties()
         return;
     }
 
-    if (std::ifstream file = std::ifstream(LTALABEL_PATH, std::ios::binary)) {
-        std::string str((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
-        size_t offset = str.find("Model: ");
+    // Report the exact variant (H3113, H3123, H4113, ...) as the device and product name.
+    std::string model = sony_read_variant();
+    if (!model.empty()) {
+        const auto set_ro_product_prop = [](const std::string &source,
+                const std::string &prop, const std::string &value) {
+            auto prop_name = "ro.product." + source + prop;
+            property_override(prop_name.c_str(), value.c_str(), false);
+        };
 
-        if (offset != std::string::npos) {
-            std::string model = str.substr(offset + strlen("Model: "), 5);
-
-            const auto set_ro_product_prop = [](const std::string &source,
-                    const std::string &prop, const std::string &value) {
-                auto prop_name = "ro.product." + source + prop;
-                property_override(prop_name.c_str(), value.c_str(), false);
-            };
-
-            for (const auto &source : ro_product_props_default_source_order) {
-                set_ro_product_prop(source, "device", model);
-                set_ro_product_prop(source, "model", model);
-                set_ro_product_prop(source, "name", model);
-            }
+        for (const auto &source : ro_product_props_default_source_order) {
+            set_ro_product_prop(source, "device", model);
+            set_ro_product_prop(source, "name", model);
         }
     }
+
+    // ro.sony.variant, and "Xperia XA2 (H3123)" as the model.
+    sony_load_variant_properties();
 }
