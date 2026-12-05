@@ -158,3 +158,6 @@ sys.usb.controller=a800000.dwc3
 # Wifi
 ro.vendor.wifi.addr_path=/data/vendor/wifi/wlan_mac.bin
 wifi.interface=wlan0
+
+# XperiaParts charge profile: Sony LRC charge limit (one 4380 mV profile, no aging levels)
+ro.vendor.xperiaparts.lrc.dir=/sys/class/power_supply/battery
