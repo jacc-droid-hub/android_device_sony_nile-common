@@ -28,39 +28,10 @@
    IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <fstream>
-#include <map>
-#include <string>
 #include <unistd.h>
-#include <vector>
-
-#define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
-#include <sys/_system_properties.h>
 
 #include "sony_variant.h"
 #include "vendor_init.h"
-
-// copied from build/tools/releasetools/ota_from_target_files.py
-// but with "." at the end and empty entry
-std::vector<std::string> ro_product_props_default_source_order = {
-    "",
-    "product.",
-    "product_services.",
-    "odm.",
-    "vendor.",
-    "system.",
-};
-
-void property_override(char const prop[], char const value[], bool add = true)
-{
-    auto pi = (prop_info *) __system_property_find(prop);
-
-    if (pi != nullptr) {
-        __system_property_update(pi, value, strlen(value));
-    } else if (add) {
-        __system_property_add(prop, strlen(prop), value, strlen(value));
-    }
-}
 
 void vendor_load_properties()
 {
@@ -69,19 +40,7 @@ void vendor_load_properties()
     }
 
     // Report the exact variant (H3113, H3123, H4113, ...) as the device and product name.
-    std::string model = sony_read_variant();
-    if (!model.empty()) {
-        const auto set_ro_product_prop = [](const std::string &source,
-                const std::string &prop, const std::string &value) {
-            auto prop_name = "ro.product." + source + prop;
-            property_override(prop_name.c_str(), value.c_str(), false);
-        };
-
-        for (const auto &source : ro_product_props_default_source_order) {
-            set_ro_product_prop(source, "device", model);
-            set_ro_product_prop(source, "name", model);
-        }
-    }
+    sony_set_variant_device_name();
 
     // ro.sony.variant, and "Xperia XA2 (H3123)" as the model.
     sony_load_variant_properties();
