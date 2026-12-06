@@ -40,6 +40,11 @@ void idd_destroy(idd_t** idd) {
     }
 }
 
+int idd_is_active(idd_t* idd) {
+    (void)idd;
+    return -1;
+}
+
 int idd_add_event(idd_t* idd, const char* package, const char* name,
                   const char* payload, size_t size) {
     (void)idd;
