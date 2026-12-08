@@ -238,3 +238,7 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit from the proprietary version
 -include vendor/sony/nile-common/BoardConfigVendor.mk
+
+# Recovery at the stock density bucket (every nile/ganges phone is 420 or 480 on stock).
+# Android itself runs at a lower density on these phones, which would make recovery small.
+TARGET_RECOVERY_DENSITY := xxhdpi
