@@ -305,4 +305,8 @@
     <!-- Allow the gesture power + volume up to change the ringer mode while the device
          is interactive. -->
     <bool name="config_volumeHushGestureEnabled">false</bool>
+
+    <!-- Default screen brightness setting, also used after a reset: 22 = 50% on the slider
+         (matches def_screen_brightness; every nile and ganges phone uses Minimum=1, Maximum=255) -->
+    <integer name="config_screenBrightnessSettingDefault">22</integer>
 </resources>

@@ -459,3 +459,13 @@ PRODUCT_BOOT_JARS += \
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.force_hwc_copy_for_virtual_displays=true \
     ro.surface_flinger.max_virtual_display_dimension=4096
+
+# Stock Sony camera permissions (the apps come from each phone's vendor/sony/<device>; with no
+# camera apps installed these do nothing)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-sony-camera.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-sony-camera.xml \
+    $(LOCAL_PATH)/configs/permissions/sony-camera-default-permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/sony-camera-default-permissions.xml \
+    $(LOCAL_PATH)/configs/sysconfig/sony-camera-sysconfig.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/sony-camera-sysconfig.xml
+
+# Cromite webview on microG (WITH_GMS=true) builds; vendor/cromite decides, see its Android.mk
+$(call inherit-product-if-exists, vendor/cromite/config.mk)
