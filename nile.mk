@@ -23,7 +23,8 @@ $(call inherit-product, vendor/sony/nile-common/nile-common-vendor.mk)
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lineage
+    $(LOCAL_PATH)/overlay-lineage \
+    device/sony/common/overlay-lineage
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
@@ -375,7 +376,7 @@ PRODUCT_PACKAGES += \
     SimDetect
 
 # Soong namespaces
-# No-op libidd for blobs that link Sony's IDD client (see libidd/idd.c)
+# No-op libidd for blobs that link Sony's IDD client (device/sony/common/libidd)
 PRODUCT_PACKAGES += \
     libidd
 
@@ -384,7 +385,8 @@ PRODUCT_PACKAGES += \
     RemovePackages
 
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    device/sony/common
 
 # Telephony
 PRODUCT_PACKAGES += \

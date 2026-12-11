@@ -214,6 +214,7 @@ VENDOR_SECURITY_PATCH := 2020-03-01
 include device/qcom/sepolicy-legacy-um/sepolicy.mk
 
 BOARD_SEPOLICY_DIRS += $(VENDOR_PATH)/sepolicy/vendor
+BOARD_SEPOLICY_DIRS += device/sony/common/sepolicy/vendor
 BOARD_SEPOLICY_DIRS += hardware/sony/XperiaParts/sepolicy/vendor
 
 # Vendor Unification Init
