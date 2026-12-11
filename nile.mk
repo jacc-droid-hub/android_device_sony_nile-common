@@ -291,6 +291,11 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(shell find $(LOCAL_PATH)/modem-config -type f -printf '%p:$(TARGET_COPY_OUT_VENDOR)/modemconf/%P\n')
+
+# XperiaParts modem override: follow ModemConfig until a config is forced (see init.qcom.rc)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.sys.xperiaparts.modem0_mode=auto \
+    persist.sys.xperiaparts.modem1_mode=auto
 endif
 
 # Net

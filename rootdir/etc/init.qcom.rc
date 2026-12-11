@@ -560,11 +560,29 @@ on property:vendor.radio.multisim.config=dsds
     enable vendor.qcrild
     enable vendor.qcrild2
 
-on property:persist.vendor.somc.cust.modem0=*
-    setprop persist.somc.cust.modem0 ${persist.vendor.somc.cust.modem0}
+# Sony MCFG modem switcher (kirin/mermaid): ModemConfig sets persist.vendor.somc.cust.modemX from the
+# SIM, the switcher (patched in extract-files.sh, as on tama) reads persist.vendor.somc.simX at boot.
+# XperiaParts can force a config instead: persist.sys.xperiaparts.modemX_mode=forced with the SIM
+# config id in persist.sys.xperiaparts.modemX_id (system props, since it can't set vendor ones);
+# "auto" (the default on kirin/mermaid, see nile.mk) follows ModemConfig. The *_tar.mbn devices
+# set neither prop, so none of this runs there.
+on property:persist.vendor.somc.cust.modem0=* && property:persist.sys.xperiaparts.modem0_mode=auto
+    setprop persist.vendor.somc.sim0 ${persist.vendor.somc.cust.modem0}
 
-on property:persist.vendor.somc.cust.modem1=*
-    setprop persist.somc.cust.modem1 ${persist.vendor.somc.cust.modem1}
+on property:persist.sys.xperiaparts.modem0_mode=auto
+    setprop persist.vendor.somc.sim0 ${persist.vendor.somc.cust.modem0}
+
+on property:persist.sys.xperiaparts.modem0_mode=forced && property:persist.sys.xperiaparts.modem0_id=*
+    setprop persist.vendor.somc.sim0 ${persist.sys.xperiaparts.modem0_id}
+
+on property:persist.vendor.somc.cust.modem1=* && property:persist.sys.xperiaparts.modem1_mode=auto
+    setprop persist.vendor.somc.sim1 ${persist.vendor.somc.cust.modem1}
+
+on property:persist.sys.xperiaparts.modem1_mode=auto
+    setprop persist.vendor.somc.sim1 ${persist.vendor.somc.cust.modem1}
+
+on property:persist.sys.xperiaparts.modem1_mode=forced && property:persist.sys.xperiaparts.modem1_id=*
+    setprop persist.vendor.somc.sim1 ${persist.sys.xperiaparts.modem1_id}
 
 service qcom-post-boot /vendor/bin/init.qcom.post_boot.sh
     class late_start
