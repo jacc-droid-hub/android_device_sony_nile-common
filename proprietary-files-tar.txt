@@ -1,0 +1,16 @@
+# TA stack for the *_tar.mbn phones (pioneer/discovery/voyager) - from H3123 50.2.A.3.77
+# Byte-identical in the XA2 Ultra (H3223 50.2.A.3.77) and XA2 Plus (H4413 50.2.A.3.65) firmware,
+# except ta_qmi_service (a separate build of the same source).
+# The base list's TA stack is the Xperia 10's (I3113). Its ta_qmi_service can't walk the trim area
+# for this modem ("TA_QMI_CLIENT: get_next_id failed Status=-49" in the modem's /nvta_log), so
+# whenever the modem EFS is rebuilt (the switcher clears modemst on every config change) the RF
+# calibration is never copied back from TA and the modem stays OFFLINE: no service at all.
+# Stored under ta-pie/ and installed ahead of the base list by setup-makefiles.sh.
+vendor/bin/tad:ta-pie/vendor/bin/tad|bed4f91e3b6fe5bbf263aae6e3e80e964eb75b2b
+vendor/bin/ta_qmi_service:ta-pie/vendor/bin/ta_qmi_service|d73062bc19b0f23c173544bcca0d0470a3bf092e
+vendor/bin/hw/vendor.somc.hardware.miscta@1.0-service:ta-pie/vendor/bin/hw/vendor.somc.hardware.miscta@1.0-service|d2c93464da870dc17f7b347419c11a846b4f9265
+vendor/lib/libmiscta.so:ta-pie/vendor/lib/libmiscta.so|386df704d633ca04a903ed1afc9f7a3757719273
+vendor/lib/libta.so:ta-pie/vendor/lib/libta.so|b99b5d70ab7fe86a4696af68afc442ed6de548bb
+vendor/lib64/libmiscta.so:ta-pie/vendor/lib64/libmiscta.so|4d1c180c7007238e6982b1a21da99405e4bc76c7
+vendor/lib64/libta.so:ta-pie/vendor/lib64/libta.so|c806410910c58f539c5c9f85984dba4885d3cb38
+vendor/lib64/vendor.somc.hardware.miscta@1.0.so:ta-pie/vendor/lib64/vendor.somc.hardware.miscta@1.0.so|78dafb11e4bed0cb7e245e99a855ef7e0355474f

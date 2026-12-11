@@ -38,6 +38,13 @@ setup_vendor "${DEVICE_COMMON}" "${VENDOR}" "${LINEAGE_ROOT}" true
 # Copyright headers and guards
 write_headers "discovery pioneer voyager kirin mermaid"
 
+# TA stack for the *_tar.mbn phones (see proprietary-files-tar.txt). Written first: the first
+# PRODUCT_COPY_FILES entry for a path wins, so it replaces the base list's Xperia 10 copies.
+printf 'ifneq ($(filter %%_pioneer %%_discovery %%_voyager,$(TARGET_PRODUCT)),)\nPRODUCT_COPY_FILES += \\\n' >> "$PRODUCTMK"
+grep -v '^#' "${MY_DIR}/proprietary-files-tar.txt" | sed -e '/^$/d' -e 's/^[^:]*://' -e 's/|.*//' | \
+    awk -v v="vendor/${VENDOR}/${DEVICE_COMMON}/proprietary" '{d=$0; sub(/^ta-pie\/vendor\//,"",d); printf "    %s/%s:$(TARGET_COPY_OUT_VENDOR)/%s%s\n", v, $0, d, (NR<n?" \\":"")}' n="$(grep -v '^#' "${MY_DIR}/proprietary-files-tar.txt" | sed '/^$/d' | wc -l)" >> "$PRODUCTMK"
+printf 'endif\n\n' >> "$PRODUCTMK"
+
 # The standard common blobs
 write_makefiles "${MY_DIR}/proprietary-files.txt" true
 

@@ -787,9 +787,9 @@ vendor/etc/firmware/tztpm.b06
 vendor/etc/firmware/tztpm.b07
 vendor/etc/firmware/tztpm.mdt
 vendor/lib/libmiscta.so
--vendor/lib/libta.so
+vendor/lib/libta.so
 vendor/lib64/libmiscta.so
--vendor/lib64/libta.so
+vendor/lib64/libta.so
 vendor/lib64/libtpm.so
 vendor/lib64/vendor.somc.hardware.miscta@1.0.so
 

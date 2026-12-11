@@ -89,6 +89,9 @@ extract "${MY_DIR}/proprietary-files.txt" "${SRC}" \
         "${KANG}" --section "${SECTION}"
 extract "${MY_DIR}/proprietary-files-mcfg.txt" "${SRC}" \
         "${KANG}" --section "${SECTION}"
+# Pinned: extract from an H3123 50.2.A.3.77 dump (see proprietary-files-tar.txt)
+extract "${MY_DIR}/proprietary-files-tar.txt" "${SRC}" \
+        "${KANG}" --section "${SECTION}"
 
 if [ -s "${MY_DIR}/../${DEVICE}/proprietary-files.txt" ]; then
     # Reinitialize the helper for device
