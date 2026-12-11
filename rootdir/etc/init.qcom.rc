@@ -48,8 +48,6 @@ on init
     chown root system /sys/fs/cgroup/memory/bg/tasks
     chmod 0660 /sys/fs/cgroup/memory/bg/tasks
 
-    write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
-
     # Set up schedtune
     write /dev/stune/foreground/schedtune.sched_boost_no_override 1
     write /dev/stune/top-app/schedtune.sched_boost_no_override 1
@@ -388,8 +386,6 @@ on charger
 
     setprop sys.usb.configfs 1
 
-    start vendor.power_off_alarm
-
 # Services begin here
 
 service adsprpcd_root /vendor/bin/adsprpcd
@@ -516,12 +512,6 @@ on property:init.svc.vendor.per_mgr=running
 
 on property:sys.shutdown.requested=*
     stop vendor.per_proxy
-
-service vendor.power_off_alarm /vendor/bin/power_off_alarm
-    class core
-    group system
-    disabled
-    oneshot
 
 service ppd /vendor/bin/mm-pp-dpps
     class late_start
