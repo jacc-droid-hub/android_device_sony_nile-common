@@ -167,3 +167,6 @@ ro.vendor.xperiaparts.lrc.dir=/sys/class/power_supply/battery
 ro.vendor.xperiaparts.ultradim.node=/sys/class/leds/wled/fs_curr_ua
 vendor.ultra_dim.default=20000
 vendor.ultra_dim.low=5000
+
+# Pause NFC polling while the camera is open (CameraServiceProxy), as stock does on most Xperias
+ro.camera.notify_nfc=1
