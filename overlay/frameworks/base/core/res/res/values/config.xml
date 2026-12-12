@@ -309,4 +309,7 @@
     <!-- Default screen brightness setting, also used after a reset: 22 = 50% on the slider
          (matches def_screen_brightness; every nile and ganges phone uses Minimum=1, Maximum=255) -->
     <integer name="config_screenBrightnessSettingDefault">22</integer>
+
+    <!-- Brightness: stock H3123 50.2.A.3.77 values -->
+    <integer name="config_screenBrightnessDoze">17</integer>
 </resources>

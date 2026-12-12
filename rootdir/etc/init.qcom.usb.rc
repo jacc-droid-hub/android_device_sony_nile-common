@@ -27,7 +27,8 @@
 #
 
 # Sony USB product IDs are 0x<mode><suffix>: every phone sets ro.vendor.usb.pid_suffix in its
-# vendor.prop (pioneer 1F7, kirin 201, mermaid 203; the XA2 Ultra and XA2 Plus reuse the XA2's)
+# vendor.prop (pioneer 1F7, discovery 1F8, voyager 1FE, kirin 201, mermaid 203). PTP IDs come from
+# ro.vendor.usb.ptp.vid / ptp.pid / ptp_adb.pid: stock uses Google's on the XA2s and Sony's on the 10s.
 
 # USB compositions
 
@@ -191,8 +192,8 @@ on property:sys.usb.config=ptp && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f5
     write /config/usb_gadget/g1/functions/ptp.gs1/os_desc/interface.MTP/compatible_id "PTP"
     write /config/usb_gadget/g1/os_desc/use 1
-    write /config/usb_gadget/g1/idVendor 0x18d1
-    write /config/usb_gadget/g1/idProduct 0x4ee5
+    write /config/usb_gadget/g1/idVendor ${ro.vendor.usb.ptp.vid}
+    write /config/usb_gadget/g1/idProduct ${ro.vendor.usb.ptp.pid}
     symlink /config/usb_gadget/g1/functions/ptp.gs1 /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ${sys.usb.config}
@@ -209,8 +210,8 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=ptp,adb && property:s
     rm /config/usb_gadget/g1/configs/b.1/f5
     write /config/usb_gadget/g1/functions/ptp.gs1/os_desc/interface.MTP/compatible_id "PTP"
     write /config/usb_gadget/g1/os_desc/use 1
-    write /config/usb_gadget/g1/idVendor 0x18d1
-    write /config/usb_gadget/g1/idProduct 0x4ee6
+    write /config/usb_gadget/g1/idVendor ${ro.vendor.usb.ptp.vid}
+    write /config/usb_gadget/g1/idProduct ${ro.vendor.usb.ptp_adb.pid}
     symlink /config/usb_gadget/g1/functions/ptp.gs1 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
