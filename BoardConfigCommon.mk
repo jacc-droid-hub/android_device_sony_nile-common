@@ -218,7 +218,7 @@ BOARD_SEPOLICY_DIRS += hardware/sony/XperiaModules/sepolicy/vendor
 
 # Vendor Unification Init
 TARGET_INIT_VENDOR_LIB := //$(VENDOR_PATH):libinit.sony_nile
-TARGET_RECOVERY_DEVICE_MODULES := libinit.sony.nile
+TARGET_RECOVERY_DEVICE_MODULES := libinit.sony_nile
 
 # Wifi
 BOARD_HAS_QCOM_WLAN := true
