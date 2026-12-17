@@ -10,7 +10,7 @@ PRODUCT_COPY_FILES += \
     device/sony/nile-common/modem/config/310/modem.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/customization/modem/310/modem.conf
 
 # CustomizationSelector and its carrier -> modem config mapping, shared with yoshino
-$(call inherit-product, hardware/sony/XperiaParts/CustomizationSelector/customizationselector.mk)
+$(call inherit-product, hardware/sony/XperiaModules/CustomizationSelector/customizationselector.mk)
 
 PRODUCT_COPY_FILES += \
     device/sony/nile-common/modem/init.sony-modem-switcher-tar.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.sony-modem-switcher-tar.rc

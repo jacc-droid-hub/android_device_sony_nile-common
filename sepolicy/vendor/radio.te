@@ -1,4 +1,4 @@
-# CustomizationSelector (android.uid.phone) from hardware/sony/XperiaParts
+# CustomizationSelector (android.uid.phone) from hardware/sony/XperiaModules
 hal_client_domain(radio, hal_miscta)
 
 # /cache/modem/* written by the modem switcher

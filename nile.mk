@@ -23,8 +23,7 @@ $(call inherit-product, vendor/sony/nile-common/nile-common-vendor.mk)
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lineage \
-    device/sony/common/overlay-lineage
+    $(LOCAL_PATH)/overlay-lineage
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
@@ -282,8 +281,9 @@ PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_telephony.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_telephony.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml
 
-# XperiaParts (hardware/sony/XperiaParts); each device declares its nodes in vendor.prop
-$(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)
+# XperiaModules (hardware/sony/XperiaModules): XperiaParts, libidd, RemovePackages, call-recording
+# overlay; each device declares its XperiaParts nodes in vendor.prop
+$(call inherit-product, hardware/sony/XperiaModules/xperiamodules.mk)
 
 # Modem switcher (MCFG modems; nile devices use modem/modem.mk instead)
 ifneq ($(filter %_kirin %_mermaid,$(TARGET_PRODUCT)),)
@@ -376,17 +376,8 @@ PRODUCT_PACKAGES += \
     SimDetect
 
 # Soong namespaces
-# No-op libidd for blobs that link Sony's IDD client (device/sony/common/libidd)
-PRODUCT_PACKAGES += \
-    libidd
-
-# Remove unwanted packages (AOSP Camera2: Sony's camera is the camera app)
-PRODUCT_PACKAGES += \
-    RemovePackages
-
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH) \
-    device/sony/common
+    $(LOCAL_PATH)
 
 # Telephony
 PRODUCT_PACKAGES += \
