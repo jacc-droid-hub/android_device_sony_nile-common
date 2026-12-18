@@ -5,3 +5,6 @@ hal_client_domain(radio, hal_miscta)
 allow radio cache_file:dir rw_dir_perms;
 allow radio cache_file:file create_file_perms;
 allow radio cache_file:lnk_file read;
+
+# Sony SomcHook client in telephony
+allow radio somc_hw_radio_hwservice:hwservice_manager find;
