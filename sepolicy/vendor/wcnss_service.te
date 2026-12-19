@@ -1,2 +1,5 @@
 # Allow wcnss_service to get cei_prop
 get_prop(wcnss_service, cei_prop)
+
+# cnss-daemon reads persist.vendor.wigig.npt.enable
+get_prop(wcnss_service, vendor_wigig_prop)

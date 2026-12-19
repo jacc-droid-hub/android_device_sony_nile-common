@@ -6,3 +6,4 @@ type semc_version_prop, property_type;
 type sony_modemswitcher_prop, property_type;
 type tareset_notfirstboot_prop, property_type;
 type vendor_device_prop, property_type;
+type vendor_wigig_prop, property_type;
