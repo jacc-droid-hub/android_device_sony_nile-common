@@ -4743,11 +4743,26 @@ setprop persist.vendor.mmi.misc_dev_path $real_path
 
 # Keep the display and GPU interrupts on fixed big cores instead of letting msm_irqbalance move
 # them between cores (msm_irqbalance.conf ignores them: hwirq 115 MDSS/msm_drm, 332 kgsl), after
-# sony-msm89xx-development "Don't balance mdss or kgsl IRQs". Display on CPU 7, GPU on CPU 6.
+# sony-msm89xx-development "Don't balance mdss or kgsl IRQs". Display on the fastest cluster's
+# last CPU, GPU on the one before it. Which cluster is fastest differs: sdm630's cpu0-3 run at
+# 2.2 GHz and cpu4-7 at 1.84, while sdm636's faster cores are cpu4-7.
 pin_irq() {
     for irq in $(grep -E " $1\$" /proc/interrupts | cut -d: -f1); do
         echo $2 > /proc/irq/${irq// /}/smp_affinity_list
     done
 }
-pin_irq "(MDSS|msm_drm)" 7
-pin_irq "kgsl-3d0" 6
+fast_cpus=""
+fast_max=0
+for policy in /sys/devices/system/cpu/cpufreq/policy*; do
+    max=$(cat $policy/cpuinfo_max_freq)
+    if [ "$max" -gt "$fast_max" ]; then
+        fast_max=$max
+        fast_cpus=$(cat $policy/related_cpus)
+    fi
+done
+set -- $fast_cpus
+display_cpu=$(eval echo \${$#})
+gpu_cpu=$display_cpu
+[ $# -gt 1 ] && gpu_cpu=$(eval echo \${$(($# - 1))})
+pin_irq "(MDSS|msm_drm)" $display_cpu
+pin_irq "kgsl-3d0" $gpu_cpu
