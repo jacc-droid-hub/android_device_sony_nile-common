@@ -27,6 +27,13 @@
          changes; telephony follows the kernel's sim_detect switch (ro.telephony.sony_sim_detect). -->
     <bool name="config_hotswapCapable">true</bool>
 
+    <!-- Sony's stock LED timing and colours (framework-res, XA2 50.2.A.3.77): short blinks with long
+         pauses, and an orange "medium" battery colour. White, red and green are AOSP's. -->
+    <integer name="config_defaultNotificationLedOn">100</integer>
+    <integer name="config_defaultNotificationLedOff">6000</integer>
+    <integer name="config_notificationsBatteryLedOn">100</integer>
+    <integer name="config_notificationsBatteryLedOff">6000</integer>
+    <integer name="config_notificationsBatteryMediumARGB">0xFFFF3000</integer>
 
     <!-- Boolean indicating if restoring network selection should be skipped -->
     <!-- The restoring is handled by modem if it is true-->
