@@ -354,8 +354,10 @@ function configure_zram_parameters() {
         elif [ $MemTotal -le 1048576 ]; then
             echo 805306368 > /sys/block/zram0/disksize
         else
-            # Set Zram disk size=1GB for >=2GB Non-Go targets.
-            echo 1073741824 > /sys/block/zram0/disksize
+            # 75% of RAM for >=2GB targets (was 1GB), as on yoshino. Memory pressure is handled
+            # by lmkd through PSI, the kernel low memory killer is off. Given in kB: the shell's
+            # arithmetic is 32-bit, so a byte count over 2 GiB would wrap.
+            echo $((MemTotal / 4 * 3))K > /sys/block/zram0/disksize
         fi
         mkswap /dev/block/zram0
         swapon /dev/block/zram0 -p 32758
