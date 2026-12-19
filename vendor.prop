@@ -170,3 +170,11 @@ vendor.ultra_dim.low=5000
 
 # Pause NFC polling while the camera is open (CameraServiceProxy), as stock does on most Xperias
 ro.camera.notify_nfc=1
+
+# XperiaParts battery mode: msm_performance caps per core, after yoshino's (msm8998), placed
+# on this SoC's power curve (power_profile.xml, energy per cycle). sdm630's cpu0-3 are the
+# faster cluster (2.2 GHz). Cooler: the fast cores stop at 1881600, the last step before energy
+# per cycle rises ~20%. Battery saving: both clusters around 1.5 GHz, in their efficient band.
+# On sdm636 (mermaid) caps above a cluster's top speed do nothing.
+ro.vendor.xperiaparts.cpucap.cool=0:1881600 1:1881600 2:1881600 3:1881600 4:4294967295 5:4294967295 6:4294967295 7:4294967295
+ro.vendor.xperiaparts.cpucap.saver=0:1516800 1:1516800 2:1516800 3:1516800 4:1536000 5:1536000 6:1536000 7:1536000
