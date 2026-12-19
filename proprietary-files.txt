@@ -799,10 +799,6 @@ vendor/etc/thermal-engine.conf
 vendor/lib64/libthermalioctl.so
 
 # Time services
--vendor/app/TimeService/TimeService.apk;:timeservice_app_cert-legacy-um
-vendor/bin/time_daemon
-vendor/etc/init/init.time_daemon.rc
-vendor/lib64/libtime_genoff.so
 
 # TUI
 product/lib/vendor.qti.hardware.tui_comm@1.0.so
