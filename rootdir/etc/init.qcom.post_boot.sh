@@ -2658,9 +2658,9 @@ case "$target" in
             echo 1 > /proc/sys/kernel/sched_restrict_cluster_spill
             echo 50000 > /proc/sys/kernel/sched_short_burst_ns
 
-            # cpuset settings
-            echo 0-3 > /dev/cpuset/background/cpus
-            echo 0-3 > /dev/cpuset/system-background/cpus
+            # cpuset settings: CPU4 to CPU7 are the little cluster on sdm630
+            echo 4-7 > /dev/cpuset/background/cpus
+            echo 4-7 > /dev/cpuset/system-background/cpus
 
             # disable thermal bcl hotplug to switch governor
             echo 0 > /sys/module/msm_thermal/core_control/enabled
@@ -2716,6 +2716,22 @@ case "$target" in
             echo 0 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/max_freq_hysteresis
             echo 614400 > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
             echo 0 > /sys/devices/system/cpu/cpu4/cpufreq/interactive/ignore_hispeed_on_notif
+
+            # EAS kernels have schedutil and WALT instead of interactive and HMP
+            if [ -e /proc/sys/kernel/sched_use_walt_cpu_util ]; then
+                for cpu in 0 4; do
+                    policy=/sys/devices/system/cpu/cpu$cpu/cpufreq
+                    echo "schedutil" > $policy/scaling_governor
+                    echo 500 > $policy/schedutil/up_rate_limit_us
+                    echo 20000 > $policy/schedutil/down_rate_limit_us
+                    echo 0 > $policy/schedutil/iowait_boost_enable
+                done
+                echo 0 > /dev/stune/schedtune.boost
+                echo 0 > /dev/stune/schedtune.prefer_idle
+                echo 1 > /dev/stune/foreground/schedtune.prefer_idle
+                echo 10 > /dev/stune/top-app/schedtune.boost
+                echo 1 > /dev/stune/top-app/schedtune.prefer_idle
+            fi
 
             # bring all cores online
             echo 1 > /sys/devices/system/cpu/cpu0/online
