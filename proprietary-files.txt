@@ -96,11 +96,11 @@ vendor/firmware/cpp_firmware_v1_8_0.fw
 # Charger
 vendor/bin/hvdcp_opti
 
-# CNE
+# CNE (CneApp.apk from I3123 53.1.A.3.134)
 etc/cne/Nexus/ATT/ATT_profiles.xml
 etc/cne/Nexus/ROW/ROW_profiles.xml
 etc/cne/Nexus/VZW/VZW_profiles.xml
--vendor/app/CneApp/CneApp.apk
+-vendor/app/CneApp/CneApp.apk|184331a1529a0f6dc5d939e952761e9ce58a2d67
 -vendor/app/IWlanService/IWlanService.apk
 vendor/bin/cnd
 vendor/etc/cne/wqeclient/ATT/ATT_profile1.xml
@@ -169,9 +169,9 @@ vendor/etc/init/dpmQmiMgr.rc
 vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so
 vendor/lib64/libdpmqmihal.so
 
-# DRM and SEE
+# DRM and SEE (libdiag.so from I3123 53.1.A.3.134)
 vendor/bin/qseecomd
-vendor/lib/libdiag.so
+vendor/lib/libdiag.so|9741eb7c48ec81148ae18f794b78f355dd0cc4fb
 vendor/lib/libdrmfs.so
 vendor/lib/libdrmtime.so
 vendor/lib/libGPreqcancel.so
@@ -183,7 +183,7 @@ vendor/lib/libsecureui.so
 vendor/lib/libsecureui_svcsock.so
 vendor/lib/libssd.so
 vendor/lib/libStDrvInt.so
-vendor/lib64/libdiag.so
+vendor/lib64/libdiag.so|f95b9569be774e29e0c724613c5eb07611fd9bb5
 vendor/lib64/libdrmfs.so
 vendor/lib64/libdrmtime.so
 vendor/lib64/libGPreqcancel.so
@@ -227,41 +227,41 @@ vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
 vendor/lib/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 
-# Graphics
+# Graphics (libCB.so, libGLESv2_adreno.so, libllvm-qcom.so, librs_adreno_sha1.so from I3123 53.1.A.3.134)
 vendor/lib64/egl/eglSubDriverAndroid.so
 vendor/lib64/egl/libEGL_adreno.so
 vendor/lib64/egl/libGLESv1_CM_adreno.so
-vendor/lib64/egl/libGLESv2_adreno.so
+vendor/lib64/egl/libGLESv2_adreno.so|bf27e14639c87f7c9236a5d1c164da4598de46f1
 vendor/lib64/egl/libq3dtools_adreno.so
 vendor/lib64/egl/libQTapGLES.so
 vendor/lib64/libadreno_utils.so
 vendor/lib64/libbccQTI.so
 vendor/lib64/libC2D2.so
 vendor/lib64/libc2d30_bltlib.so
-vendor/lib64/libCB.so
+vendor/lib64/libCB.so|31246c734feb34e5e874d0eca500fee608eb9d57
 vendor/lib64/libgsl.so
 vendor/lib64/libllvm-glnext.so
-vendor/lib64/libllvm-qcom.so
+vendor/lib64/libllvm-qcom.so|19e92ba38f66818fb2d180413878f81bffb93a64
 vendor/lib64/libOpenCL.so
-vendor/lib64/librs_adreno_sha1.so
+vendor/lib64/librs_adreno_sha1.so|39026d088b7753039aefe33ed926d51d97fdec62
 vendor/lib64/librs_adreno.so
 vendor/lib64/libRSDriver_adreno.so
 vendor/lib/egl/eglSubDriverAndroid.so
 vendor/lib/egl/libEGL_adreno.so
 vendor/lib/egl/libGLESv1_CM_adreno.so
-vendor/lib/egl/libGLESv2_adreno.so
+vendor/lib/egl/libGLESv2_adreno.so|03b8c87b6596b52bb143d27cf5ed5e63dcd4a6e9
 vendor/lib/egl/libq3dtools_adreno.so
 vendor/lib/egl/libQTapGLES.so
 vendor/lib/libadreno_utils.so
 vendor/lib/libbccQTI.so
 vendor/lib/libC2D2.so
 vendor/lib/libc2d30_bltlib.so
-vendor/lib/libCB.so
+vendor/lib/libCB.so|b624351966bb2e0482cca10f1c59925c79fa97e8
 vendor/lib/libgsl.so
 vendor/lib/libllvm-glnext.so
-vendor/lib/libllvm-qcom.so
+vendor/lib/libllvm-qcom.so|8b3a612dae59f1a3b7002573500e791c7e8c6b54
 vendor/lib/libOpenCL.so
-vendor/lib/librs_adreno_sha1.so
+vendor/lib/librs_adreno_sha1.so|3f51e3af75267c973b573572e08c8177f54d371b
 vendor/lib/librs_adreno.so
 vendor/lib/libRSDriver_adreno.so
 
@@ -283,9 +283,9 @@ vendor/lib64/libsdm-diag.so
 vendor/lib64/libsdmextension.so
 vendor/lib64/libtinyxml2_1.so
 
-# Graphics (Vulkan)
-vendor/lib/hw/vulkan.sdm660.so
-vendor/lib64/hw/vulkan.sdm660.so
+# Graphics (Vulkan) (vulkan.sdm660.so from I3123 53.1.A.3.134)
+vendor/lib/hw/vulkan.sdm660.so|5e1694b3859837df845ef4852880bfc631dbd95c
+vendor/lib64/hw/vulkan.sdm660.so|f1d27c871d6997a6536e8e892eabde25662af123
 
 # Graphics firmware
 vendor/firmware/a508_zap.b00
@@ -373,12 +373,12 @@ vendor/lib/hw/sound_trigger.primary.sdm660.so
 vendor/lib/libadpcmdec.so
 vendor/lib/libsmwrapper.so
 
-# Media
+# Media (libmmparser_lite.so from I3123 53.1.A.3.134)
 lib/extractors/libmmparserextractor.so
 lib/libFileMux.so
 lib/libOmxMux.so
 lib/libmmosal.so
-lib/libmmparser_lite.so
+lib/libmmparser_lite.so|e75de9aed046912610b777c5ec63961abb340dcb
 lib64/libmmosal.so
 vendor/lib/libAlacSwDec.so
 vendor/lib/libApeSwDec.so
@@ -453,7 +453,7 @@ vendor/lib/libprotobuf-c-idd.so
 vendor/lib64/libprotobuf-c-idd.so
 #vendor/lib64/vendor.semc.system.idd@1.0.so
 
-# Perf
+# Perf (libqti-perfd-client.so from I3123 53.1.A.3.134)
 vendor/bin/hw/vendor.qti.hardware.perf@2.0-service
 vendor/bin/energy-awareness
 vendor/bin/msm_irqbalance
@@ -465,14 +465,14 @@ vendor/etc/perf/targetconfig.xml
 vendor/etc/perf/targetresourceconfigs.xml
 vendor/lib/libperfconfig.so
 vendor/lib/libperfgluelayer.so
-vendor/lib/libqti-perfd-client.so
+vendor/lib/libqti-perfd-client.so|d7973a47e2c0c6898564fbce17674201ba6a4abc
 vendor/lib/libqti-perfd.so
 vendor/lib/libqti-util.so
 vendor/lib/vendor.qti.hardware.perf@1.0.so
 vendor/lib/vendor.qti.hardware.perf@2.0.so
 vendor/lib64/libperfconfig.so
 vendor/lib64/libperfgluelayer.so
-vendor/lib64/libqti-perfd-client.so
+vendor/lib64/libqti-perfd-client.so|e15ff5ff7054ed5efca472c4742e7a9e1d8f56d3
 vendor/lib64/libqti-perfd.so
 vendor/lib64/libqti-util.so
 vendor/lib64/vendor.qti.hardware.perf@1.0.so
@@ -500,18 +500,18 @@ vendor/lib64/vendor.display.color@1.1.so
 vendor/lib64/vendor.display.color@1.2.so
 vendor/lib64/vendor.display.postproc@1.0.so
 
-# QMI
+# QMI (libdiag.so, libdiag_system.so from I3123 53.1.A.3.134)
 etc/permissions/qti_libpermissions.xml
 etc/permissions/qti_permissions.xml
 lib/libqmi_cci_system.so
 lib64/libqmi_cci_system.so
 product/etc/permissions/telephony_product_privapp-permissions-qti.xml
-product/lib/libdiag_system.so
-product/lib64/libdiag_system.so
+product/lib/libdiag_system.so|d8074e78d9f7c1aecf84427329a6ea50f3d3b655
+product/lib64/libdiag_system.so|e8489fa52c3079a2068ea9393ba962dfced2d1ea
 vendor/bin/irsc_util
 vendor/bin/mlog_qmi_service
 vendor/etc/init/mlog_qmi_service.rc
-vendor/lib/libdiag.so
+vendor/lib/libdiag.so|9741eb7c48ec81148ae18f794b78f355dd0cc4fb
 vendor/lib/libdsi_netctrl.so
 vendor/lib/libdsutils.so
 vendor/lib/libidl.so
@@ -526,7 +526,7 @@ vendor/lib/libqmi_common_so.so
 vendor/lib/libqmi_csi.so
 vendor/lib/libqmi_encdec.so
 vendor/lib/libqmiservices.so
-vendor/lib64/libdiag.so
+vendor/lib64/libdiag.so|f95b9569be774e29e0c724613c5eb07611fd9bb5
 vendor/lib64/libdsi_netctrl.so
 vendor/lib64/libdsutils.so
 vendor/lib64/libidl.so
@@ -662,7 +662,7 @@ vendor/lib64/vendor.qti.ims.rcsconfig@1.0.so
 vendor/lib64/vendor.somc.hardware.radio@1.0.so
 vendor/radio/qcril_database/qcril.db
 
-# RIL (IMS)
+# RIL (IMS) (lib-imsqimf from I3123 53.1.A.3.134: checks the buffer limit on every byte when unpacking VoLTE signalling) (libdiag_system.so from I3123 53.1.A.3.134)
 -product/app/uceShimService/uceShimService.apk
 product/lib/com.qualcomm.qti.imscmservice@1.0.so
 product/lib/com.qualcomm.qti.imscmservice@2.0.so
@@ -672,7 +672,7 @@ product/lib/lib-imscamera.so
 product/lib/lib-imsvideocodec.so
 product/lib/lib-imsvtextutils.so
 product/lib/lib-imsvtutils.so
-product/lib/libdiag_system.so
+product/lib/libdiag_system.so|d8074e78d9f7c1aecf84427329a6ea50f3d3b655
 product/lib/libimscamera_jni.so
 product/lib/libimsmedia_jni.so
 product/lib/vendor.qti.imsrtpservice@2.0.so
@@ -686,7 +686,7 @@ product/lib64/lib-imsvideocodec.so
 product/lib64/lib-imsvt.so
 product/lib64/lib-imsvtextutils.so
 product/lib64/lib-imsvtutils.so
-product/lib64/libdiag_system.so
+product/lib64/libdiag_system.so|e8489fa52c3079a2068ea9393ba962dfced2d1ea
 product/lib64/libimscamera_jni.so
 product/lib64/libimsmedia_jni.so
 product/lib64/vendor.qti.imsrtpservice@2.0.so
@@ -708,7 +708,7 @@ vendor/lib/com.qualcomm.qti.uceservice@2.0.so
 vendor/lib/com.qualcomm.qti.uceservice@2.1.so
 vendor/lib/lib-imscmservice.so
 vendor/lib/lib-imsdpl.so
-vendor/lib/lib-imsqimf.so
+vendor/lib/lib-imsqimf.so|7d3468086fdcea15026cd18a24d69aaa15866479
 vendor/lib/lib-imsrcs-v2.so
 vendor/lib/lib-imsrcsbaseimpl.so
 vendor/lib/lib-imsvtcore.so
@@ -730,7 +730,7 @@ vendor/lib64/com.qualcomm.qti.uceservice@2.0.so
 vendor/lib64/com.qualcomm.qti.uceservice@2.1.so
 vendor/lib64/lib-imscmservice.so
 vendor/lib64/lib-imsdpl.so
-vendor/lib64/lib-imsqimf.so
+vendor/lib64/lib-imsqimf.so|7be7cca3ad72cce22202de63476eaf69f2b300ca
 vendor/lib64/lib-imsrcs-v2.so
 vendor/lib64/lib-imsrcsbaseimpl.so
 vendor/lib64/lib-imsvtcore.so
@@ -750,8 +750,8 @@ vendor/lib64/vendor.qti.imsrtpservice@2.1.so
 # RIL (qti-telephony-common) - from DRG - QKQ1.190828.002
 product/framework/qti-telephony-common.jar|b4d187700f279cdbd40e74b4c3be4504f10d8b29
 
-# Sensors
-vendor/bin/sensors.qti
+# Sensors (sensors.qti from I3123 53.1.A.3.134)
+vendor/bin/sensors.qti|6173a7f1f847f2165424f919517f1c323ac0d539
 vendor/etc/sap.conf
 vendor/etc/sensors/hals.conf
 vendor/lib/libqmi_common_so.so
@@ -854,7 +854,7 @@ vendor/firmware/tzwvcpybuf.b06
 vendor/firmware/tzwvcpybuf.b07
 vendor/firmware/tzwvcpybuf.mdt
 
-# WiFi Display
+# WiFi Display (libmmparser_lite.so from I3123 53.1.A.3.134)
 bin/wfdservice
 etc/init/wfdservice.rc
 etc/wfdconfig.xml
@@ -862,7 +862,7 @@ etc/wfdconfig.xml
 lib/com.qualcomm.qti.wifidisplayhal@1.0.so
 lib/libFileMux.so
 lib/libmmosal.so
-lib/libmmparser_lite.so
+lib/libmmparser_lite.so|e75de9aed046912610b777c5ec63961abb340dcb
 lib/libmmrtpdecoder.so
 lib/libmmrtpencoder.so
 lib/libOmxMux.so
@@ -883,7 +883,7 @@ lib/libwfduibcsrc.so
 lib/libwfduibcsrcinterface.so
 lib64/libFileMux.so
 lib64/libmmosal.so
-lib64/libmmparser_lite.so
+lib64/libmmparser_lite.so|5777a96db4bf38804098d9f1e9f7e38edaa51a9a
 vendor/bin/wifidisplayhalservice
 vendor/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc
 vendor/lib/com.qualcomm.qti.wifidisplayhal@1.0-halimpl.so
