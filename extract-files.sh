@@ -44,6 +44,20 @@ function blob_fixup() {
         sed -i "s/\/system\/bin\/sony-modem-switcher/\/vendor\/bin\/sony-modem-switcher/" "${2}"
         sed -i -r 's/persist\.somc\.cust\.modem(0|1)/persist.vendor.somc.sim\1/' "${2}"
         ;;
+    vendor/etc/acdbdata/Sony/Sony_ganges_Headset_cal.acdb)
+        # Sony lowers headphone playback here (RX_CODEC_GAIN, Q13): by 10.5 dB (0x098d) on
+        # pioneer, voyager and discovery, by 8 dB (0x0cbd) on kirin and mermaid.
+        # Set it to 0 dB (0x2000), the codec stays clean up to full scale.
+        case "${DEVICE}" in
+        kirin|mermaid)
+            # Calls share the stored 0x0cbd, so point the headphone entry at the stored 0x2000
+            LC_ALL=C sed -i "s/\x4a\x07\x00\x00\x12\x09\x00\x00/\x4a\x07\x00\x00\x96\x04\x00\x00/" "${2}"
+            ;;
+        *)
+            LC_ALL=C sed -i "s/\x04\x00\x00\x00\x8d\x09\x00\x00/\x04\x00\x00\x00\x00\x20\x00\x00/" "${2}"
+            ;;
+        esac
+        ;;
     vendor/lib/libbtnv.so)
         sed -i "s/.bt_nv.bin/.bt_nv.noo/" "${2}"
         ;;
