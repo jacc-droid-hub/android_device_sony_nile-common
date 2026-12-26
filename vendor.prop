@@ -162,6 +162,9 @@ wifi.interface=wlan0
 # XperiaParts charge profile: Sony LRC charge limit (one 4380 mV profile, no aging levels)
 ro.vendor.xperiaparts.lrc.dir=/sys/class/power_supply/battery
 
+# XperiaParts: fast charging from computers and slow charging (usb_charge_mode in the kernel)
+ro.vendor.xperiaparts.usb_charge.node=/sys/class/power_supply/usb/device/usb_charge_mode
+
 # XperiaParts: Ultra Dim through the WLED full-scale current (fs-curr-ua is 20000 in
 # sdm630-ganges-common.dtsi, which every nile and ganges phone uses)
 ro.vendor.xperiaparts.ultradim.node=/sys/class/leds/wled/fs_curr_ua
