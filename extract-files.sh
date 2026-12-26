@@ -58,6 +58,11 @@ function blob_fixup() {
             ;;
         esac
         ;;
+    vendor/etc/perf/perfboostsconfig.xml)
+        # Keep the CPUs out of power collapse during app launches on sdm630 (resource 0x40400000).
+        # Sony has that in launch boost type 2, but our power HAL only requests type 1.
+        sed -i '/Type="1".*Target="sdm630"/,/\/>/s/0x41800000, 0xFF"/0x41800000, 0xFF, 0x40400000, 0x1"/' "${2}"
+        ;;
     vendor/lib/libbtnv.so)
         sed -i "s/.bt_nv.bin/.bt_nv.noo/" "${2}"
         ;;
