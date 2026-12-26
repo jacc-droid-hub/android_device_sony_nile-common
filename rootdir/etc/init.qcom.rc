@@ -36,6 +36,9 @@ on early-init
 
     write /sys/block/mmcblk0/bdi/read_ahead_kb 512
 
+    # Compile BPF programs (app system call filters, network rules) instead of interpreting them
+    write /proc/sys/net/core/bpf_jit_enable 1
+
 on init
     # Support legacy paths
     symlink /sdcard /mnt/sdcard
