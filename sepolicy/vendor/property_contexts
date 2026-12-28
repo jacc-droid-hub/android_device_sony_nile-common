@@ -23,3 +23,5 @@ gpu.stats.debug.level            u:object_r:debug_prop:s0
 # Read by cnss-daemon. The platform labels persist.vendor.wigig. with a system-private type a
 # vendor domain can't be given; there's no WiGig on these phones, so it's never set.
 persist.vendor.wigig.npt.enable  u:object_r:vendor_wigig_prop:s0
+# Read by the FM radio app
+ro.vendor.fm.                    u:object_r:fm_prop:s0

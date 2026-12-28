@@ -94,6 +94,9 @@ debug.gralloc.gfx_ubwc_disable=0
 # DRM
 drm.service.enabled=true
 
+# FM radio: play through Android's mixer while the sound effects are on, from the chip otherwise
+ro.vendor.fm.use_audio_session=effects
+
 # FRP
 ro.frp.pst=/dev/block/bootdevice/by-name/frp
 

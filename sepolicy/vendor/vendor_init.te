@@ -12,3 +12,6 @@ set_prop(vendor_init, camera_prop)
 
 # Allow vendor init to set cust_system_prop
 set_prop(vendor_init, cust_system_prop)
+
+# Allow vendor init to set ro.vendor.fm.use_audio_session
+set_prop(vendor_init, fm_prop)
