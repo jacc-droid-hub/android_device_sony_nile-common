@@ -44,6 +44,12 @@ function blob_fixup() {
         sed -i "s/\/system\/bin\/sony-modem-switcher/\/vendor\/bin\/sony-modem-switcher/" "${2}"
         sed -i -r 's/persist\.somc\.cust\.modem(0|1)/persist.vendor.somc.sim\1/' "${2}"
         ;;
+    vendor/etc/acdbdata/Sony/Sony_ganges_Global_cal.acdb)
+        # Play music (app type 0x11130) through Qualcomm's SA+ chain (0x1000ffff) instead of
+        # Sony's (0x10002101). It has the equalizer, bass boost and virtualizer, and it is the
+        # only one the kernel lets them run on.
+        LC_ALL=C sed -i "s/\x30\x11\x01\x00\x01\x21\x00\x10/\x30\x11\x01\x00\xff\xff\x00\x10/" "${2}"
+        ;;
     vendor/etc/acdbdata/Sony/Sony_ganges_Headset_cal.acdb)
         # Sony lowers headphone playback here (RX_CODEC_GAIN, Q13): by 10.5 dB (0x098d) on
         # pioneer, voyager and discovery, by 8 dB (0x0cbd) on kirin and mermaid.
